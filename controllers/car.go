@@ -61,17 +61,18 @@ func (c *CarController) Get(w http.ResponseWriter, r *http.Request) {
 	log.Printf("car retrieved id=%s", id)
 }
 
-// List handles retrieving all available cars.
+// List handles retrieving cars matching the provided filters.
+//
+// Supported query parameters:
+//   - make: filters cars by make.
+//   - model: filters cars by model.
+//   - year: filters cars by year.
 //
 // Method: GET
 // Path: /cars
 func (c *CarController) List(w http.ResponseWriter, r *http.Request) {
 	log := logger.FromContext(r.Context())
 
-	// Supported query params:
-	// - make
-	// - model
-	// - year
 	filters, err := parseCarFilters(r.URL.Query())
 	if err != nil {
 		log.Printf("error parsing car filters: %v", err)
