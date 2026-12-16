@@ -92,8 +92,13 @@ func (r *DefaultCarRepository) Update(car *c.Car) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 
-	if _, exists := r.cars[car.ID]; !exists {
+	existingCar, exists := r.cars[car.ID]
+	if !exists {
 		return e.ErrCarNotFound
+	}
+
+	if car.Mileage == nil {
+		car.Mileage = existingCar.Mileage
 	}
 
 	r.cars[car.ID] = *car
