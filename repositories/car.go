@@ -97,8 +97,16 @@ func (r *DefaultCarRepository) Update(car *c.Car) error {
 		return e.ErrCarNotFound
 	}
 
+	if car.Package == nil {
+		car.Package = existingCar.Package
+	}
+
 	if car.Mileage == nil {
 		car.Mileage = existingCar.Mileage
+	}
+
+	if car.Price == nil {
+		car.Price = existingCar.Price
 	}
 
 	r.cars[car.ID] = *car
