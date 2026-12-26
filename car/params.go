@@ -9,7 +9,7 @@ type CarFilters struct {
 	Year  *int
 }
 
-type CarUpdateParams struct {
+type UpdateCarParams struct {
 	ID string // Unique identifier for the car.
 
 	Make     *string // Manufacturer of the car (e.g., Toyota, Ford).
@@ -23,7 +23,7 @@ type CarUpdateParams struct {
 	Price   *int64  // Price of the car in cents.
 }
 
-func (c CarUpdateParams) Validate() error {
+func (c UpdateCarParams) Validate() error {
 	if isBlank(c.ID) {
 		return ErrCarIDRequiredForUpdate
 	}

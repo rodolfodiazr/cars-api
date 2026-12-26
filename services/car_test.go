@@ -13,7 +13,7 @@ type FindFunc func(id string) (c.Car, error)
 type ListFunc func(filters c.CarFilters) (c.Cars, error)
 type CreateFunc func(car *c.Car) error
 type UpdateFunc func(car *c.Car) error
-type PartialUpdateFunc func(params c.CarUpdateParams) (c.Car, error)
+type PartialUpdateFunc func(params c.UpdateCarParams) (c.Car, error)
 type DeleteFunc func(id string) error
 
 type MockCarRepository struct {
@@ -41,7 +41,7 @@ func (m *MockCarRepository) Update(car *c.Car) error {
 	return m.UpdateFn(car)
 }
 
-func (m *MockCarRepository) PartialUpdate(params c.CarUpdateParams) (c.Car, error) {
+func (m *MockCarRepository) PartialUpdate(params c.UpdateCarParams) (c.Car, error) {
 	return m.PartialUpdateFn(params)
 }
 
@@ -490,12 +490,12 @@ func TestDefaultCarService_Update(t *testing.T) {
 func TestDefaultCarService_PartialUpdate(t *testing.T) {
 	t.Run("should partial update car when validation succeeds", func(t *testing.T) {
 		// Arrange
-		params := c.CarUpdateParams{
+		params := c.UpdateCarParams{
 			ID: "1",
 		}
 
 		repo := &MockCarRepository{
-			PartialUpdateFn: func(params c.CarUpdateParams) (c.Car, error) {
+			PartialUpdateFn: func(params c.UpdateCarParams) (c.Car, error) {
 				return c.Car{
 					ID:       "1",
 					Make:     "Toyota",
@@ -522,7 +522,7 @@ func TestDefaultCarService_PartialUpdate(t *testing.T) {
 
 	t.Run("should return validation error when car is invalid", func(t *testing.T) {
 		// Arrange
-		params := c.CarUpdateParams{}
+		params := c.UpdateCarParams{}
 
 		expected := &e.ServiceError{
 			Code:       e.CodeValidationFailed,
@@ -532,7 +532,7 @@ func TestDefaultCarService_PartialUpdate(t *testing.T) {
 		}
 
 		repo := &MockCarRepository{
-			PartialUpdateFn: func(params c.CarUpdateParams) (c.Car, error) {
+			PartialUpdateFn: func(params c.UpdateCarParams) (c.Car, error) {
 				t.Fatal("repository Update should not be called")
 				return c.Car{}, nil
 			},
@@ -551,7 +551,7 @@ func TestDefaultCarService_PartialUpdate(t *testing.T) {
 
 	t.Run("should return car not found error when repository returns ErrCarNotFound", func(t *testing.T) {
 		// Arrange
-		params := c.CarUpdateParams{
+		params := c.UpdateCarParams{
 			ID: "1",
 		}
 
@@ -563,7 +563,7 @@ func TestDefaultCarService_PartialUpdate(t *testing.T) {
 		}
 
 		repo := &MockCarRepository{
-			PartialUpdateFn: func(params c.CarUpdateParams) (c.Car, error) {
+			PartialUpdateFn: func(params c.UpdateCarParams) (c.Car, error) {
 				return c.Car{}, e.ErrCarNotFound
 			},
 		}
@@ -581,7 +581,7 @@ func TestDefaultCarService_PartialUpdate(t *testing.T) {
 
 	t.Run("should return internal error when repository fails unexpectedly", func(t *testing.T) {
 		// Arrange
-		params := c.CarUpdateParams{
+		params := c.UpdateCarParams{
 			ID: "1",
 		}
 
@@ -595,7 +595,7 @@ func TestDefaultCarService_PartialUpdate(t *testing.T) {
 		}
 
 		repo := &MockCarRepository{
-			PartialUpdateFn: func(params c.CarUpdateParams) (c.Car, error) {
+			PartialUpdateFn: func(params c.UpdateCarParams) (c.Car, error) {
 				return c.Car{}, expectedErr
 			},
 		}

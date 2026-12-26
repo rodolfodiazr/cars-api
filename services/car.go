@@ -13,7 +13,7 @@ type CarService interface {
 	List(filters c.CarFilters) (c.Cars, error)
 	Create(car *c.Car) error
 	Update(car *c.Car) error
-	PartialUpdate(params c.CarUpdateParams) (c.Car, error)
+	PartialUpdate(params c.UpdateCarParams) (c.Car, error)
 	Delete(id string) error
 }
 
@@ -82,7 +82,7 @@ func (s *DefaultCarService) Update(car *c.Car) error {
 
 // PartialUpdate partially updates an existing car.
 // The params must contain a valid ID.
-func (s *DefaultCarService) PartialUpdate(params c.CarUpdateParams) (c.Car, error) {
+func (s *DefaultCarService) PartialUpdate(params c.UpdateCarParams) (c.Car, error) {
 	if err := params.Validate(); err != nil {
 		return c.Car{}, e.NewValidationError(err)
 	}

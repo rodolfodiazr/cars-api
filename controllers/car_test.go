@@ -23,7 +23,7 @@ type MockCarRepository struct {
 	ListFn          func(filters c.CarFilters) (c.Cars, error)
 	CreateFn        func(car *c.Car) error
 	UpdateFn        func(car *c.Car) error
-	PartialUpdateFn func(params c.CarUpdateParams) (c.Car, error)
+	PartialUpdateFn func(params c.UpdateCarParams) (c.Car, error)
 	DeleteFn        func(id string) error
 }
 
@@ -43,7 +43,7 @@ func (m *MockCarRepository) Update(car *c.Car) error {
 	return m.UpdateFn(car)
 }
 
-func (m *MockCarRepository) PartialUpdate(params c.CarUpdateParams) (c.Car, error) {
+func (m *MockCarRepository) PartialUpdate(params c.UpdateCarParams) (c.Car, error) {
 	return m.PartialUpdateFn(params)
 }
 

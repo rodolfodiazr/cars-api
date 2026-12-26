@@ -303,7 +303,7 @@ func TestDefaultCarRepository_PartialUpdate(t *testing.T) {
 			},
 		}
 
-		params := c.CarUpdateParams{
+		params := c.UpdateCarParams{
 			ID: "1",
 			Make: func() *string {
 				make := "Toyota"
@@ -340,7 +340,7 @@ func TestDefaultCarRepository_PartialUpdate(t *testing.T) {
 			cars: map[string]c.Car{},
 		}
 
-		params := c.CarUpdateParams{
+		params := c.UpdateCarParams{
 			ID: "missing-id",
 			Make: func() *string {
 				make := "Toyota"

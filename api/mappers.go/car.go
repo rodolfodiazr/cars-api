@@ -24,13 +24,13 @@ func ToModelUpdate(id string, req dto.UpdateCarRequest) *c.Car {
 	return car
 }
 
-// ToModelPartialUpdate maps an PartialUpdateCarRequest to a CarUpdateParams model,
+// ToModelPartialUpdate maps an PartialUpdateCarRequest to a UpdateCarParams model,
 // assigning the provided ID to the resulting entity.
 //
 // It is intended for partial update operations, where the ID identifies
 // the existing resource being modified.
-func ToModelPartialUpdate(id string, req dto.PartialUpdateCarRequest) c.CarUpdateParams {
-	return c.CarUpdateParams{
+func ToModelPartialUpdate(id string, req dto.PartialUpdateCarRequest) c.UpdateCarParams {
+	return c.UpdateCarParams{
 		ID:       id,
 		Make:     req.Make,
 		Model:    req.Model,

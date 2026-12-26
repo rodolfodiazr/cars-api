@@ -13,7 +13,7 @@ type CarRepository interface {
 	Find(id string) (c.Car, error)
 	List(filters c.CarFilters) (c.Cars, error)
 	Create(car *c.Car) error
-	PartialUpdate(params c.CarUpdateParams) (c.Car, error)
+	PartialUpdate(params c.UpdateCarParams) (c.Car, error)
 	Update(car *c.Car) error
 	Delete(id string) error
 }
@@ -114,7 +114,7 @@ func (r *DefaultCarRepository) Update(car *c.Car) error {
 }
 
 // PartialUpdate partially updates an existing car in the repository.
-func (r *DefaultCarRepository) PartialUpdate(params c.CarUpdateParams) (c.Car, error) {
+func (r *DefaultCarRepository) PartialUpdate(params c.UpdateCarParams) (c.Car, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 
